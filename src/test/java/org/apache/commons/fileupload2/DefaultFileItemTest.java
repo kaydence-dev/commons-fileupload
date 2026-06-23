@@ -16,12 +16,12 @@
  */
 package org.apache.commons.fileupload2;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.File;
 import java.io.IOException;
@@ -35,13 +35,13 @@ import org.apache.commons.fileupload2.FileItem;
 import org.apache.commons.fileupload2.FileItemFactory;
 import org.apache.commons.io.FileUtils;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Unit tests for {@link org.apache.commons.fileupload2.DefaultFileItem}.
  */
 @SuppressWarnings({"deprecation", "javadoc"}) // unit tests for deprecated class
-public class DefaultFileItemTest {
+class DefaultFileItemTest {
 
     /**
      * Content type for regular form items.
@@ -62,7 +62,7 @@ public class DefaultFileItemTest {
      * Test construction of a regular text field.
      */
     @Test
-    public void testTextFieldConstruction() {
+    protected void testTextFieldConstruction() {
         FileItemFactory factory = createFactory(null);
         String textFieldName = "textField";
 
@@ -83,7 +83,7 @@ public class DefaultFileItemTest {
      * Test construction of a file field.
      */
     @Test
-    public void testFileFieldConstruction() {
+    protected void testFileFieldConstruction() {
         FileItemFactory factory = createFactory(null);
         String fileFieldName = "fileField";
         String fileName = "originalFileName";
@@ -106,7 +106,7 @@ public class DefaultFileItemTest {
      * configured threshold.
      */
     @Test
-    public void testBelowThreshold() {
+    protected void testBelowThreshold() {
         FileItemFactory factory = createFactory(null);
         String textFieldName = "textField";
         String textFieldValue = "0123456789";
@@ -138,7 +138,7 @@ public class DefaultFileItemTest {
      * configured threshold, where no specific repository is configured.
      */
     @Test
-    public void testAboveThresholdDefaultRepository() {
+    protected void testAboveThresholdDefaultRepository() {
         doTestAboveThreshold(null);
     }
 
@@ -147,7 +147,7 @@ public class DefaultFileItemTest {
      * configured threshold, where a specific repository is configured.
      */
     @Test
-    public void testAboveThresholdSpecifiedRepository() throws IOException {
+    protected void testAboveThresholdSpecifiedRepository() throws IOException {
         String tempPath = System.getProperty("java.io.tmpdir");
         String tempDirName = "testAboveThresholdSpecifiedRepository";
         File tempDir = new File(tempPath, tempDirName);
@@ -290,7 +290,7 @@ public class DefaultFileItemTest {
             outstream.write(element);
         }
         outstream.close();
-        assertEquals(teststr, teststr, item.getString());
+        assertEquals(teststr, item.getString(), teststr);
 
         item =
             factory.createItem(
@@ -303,7 +303,7 @@ public class DefaultFileItemTest {
             outstream.write(element);
         }
         outstream.close();
-        assertEquals(teststr, teststr, item.getString());
+        assertEquals(teststr, item.getString(), teststr);
 
         teststr = constructString(RUSSIAN_STUFF_UNICODE);
 
@@ -318,7 +318,7 @@ public class DefaultFileItemTest {
             outstream.write(element);
         }
         outstream.close();
-        assertEquals(teststr, teststr, item.getString());
+        assertEquals(teststr, item.getString(), teststr);
 
         item =
             factory.createItem(
@@ -331,7 +331,7 @@ public class DefaultFileItemTest {
             outstream.write(element);
         }
         outstream.close();
-        assertEquals(teststr, teststr, item.getString());
+        assertEquals(teststr, item.getString(), teststr);
 
         item =
             factory.createItem(
@@ -344,7 +344,7 @@ public class DefaultFileItemTest {
             outstream.write(element);
         }
         outstream.close();
-        assertEquals(teststr, teststr, item.getString());
+        assertEquals(teststr, item.getString(), teststr);
     }
 
 }
