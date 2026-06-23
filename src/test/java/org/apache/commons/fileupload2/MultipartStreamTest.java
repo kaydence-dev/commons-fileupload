@@ -16,23 +16,24 @@
  */
 package org.apache.commons.fileupload2;
 
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 
 import org.apache.commons.fileupload2.MultipartStream;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * Unit tests {@link org.apache.commons.fileupload2.MultipartStream}.
  */
-public class MultipartStreamTest {
+class MultipartStreamTest {
 
     static private final String BOUNDARY_TEXT = "myboundary";
 
     @Test
-    public void testThreeParamConstructor() throws Exception {
+    protected void testThreeParamConstructor() throws Exception {
         final String strData = "foobar";
         final byte[] contents = strData.getBytes();
         InputStream input = new ByteArrayInputStream(contents);
@@ -47,22 +48,24 @@ public class MultipartStreamTest {
         assertNotNull(ms);
     }
 
-    @Test(expected=IllegalArgumentException.class)
-    public void testSmallBuffer() throws Exception {
-        final String strData = "foobar";
-        final byte[] contents = strData.getBytes();
-        InputStream input = new ByteArrayInputStream(contents);
-        byte[] boundary = BOUNDARY_TEXT.getBytes();
-        int iBufSize = 1;
-        new MultipartStream(
+    @Test
+    protected void testSmallBuffer() throws Exception {
+        assertThrows(IllegalArgumentException.class, () -> {
+            final String strData = "foobar";
+            final byte[] contents = strData.getBytes();
+            InputStream input = new ByteArrayInputStream(contents);
+            byte[] boundary = BOUNDARY_TEXT.getBytes();
+            int iBufSize = 1;
+            new MultipartStream(
                 input,
                 boundary,
                 iBufSize,
                 new MultipartStream.ProgressNotifier(null, contents.length));
+        });
     }
 
     @Test
-    public void testTwoParamConstructor() throws Exception {
+    protected void testTwoParamConstructor() throws Exception {
         final String strData = "foobar";
         final byte[] contents = strData.getBytes();
         InputStream input = new ByteArrayInputStream(contents);

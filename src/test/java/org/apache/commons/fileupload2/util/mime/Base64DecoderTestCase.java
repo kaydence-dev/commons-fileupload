@@ -16,21 +16,22 @@
  */
 package org.apache.commons.fileupload2.util.mime;
 
-import static org.junit.Assert.assertArrayEquals;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 
 import org.apache.commons.fileupload2.util.mime.Base64Decoder;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * @since 1.3
  */
-public final class Base64DecoderTestCase {
+final class Base64DecoderTestCase {
 
     private static final String US_ASCII_CHARSET = "US-ASCII";
 
@@ -49,7 +50,7 @@ public final class Base64DecoderTestCase {
      * @see <a href="http://tools.ietf.org/html/rfc4648">http://tools.ietf.org/html/rfc4648</a>
      */
     @Test
-    public void rfc4648Section10Decode() throws Exception {
+    protected void rfc4648Section10Decode() throws Exception {
         assertEncoded("", "");
         assertEncoded("f", "Zg==");
         assertEncoded("fo", "Zm8=");
@@ -65,7 +66,7 @@ public final class Base64DecoderTestCase {
      * i.e. concatenated valid strings decode OK.
      */
     @Test
-    public void decodeWithInnerPad() throws Exception {
+    protected void decodeWithInnerPad() throws Exception {
         assertEncoded("Hello WorldHello World", "SGVsbG8gV29ybGQ=SGVsbG8gV29ybGQ=");
     }
 
@@ -73,51 +74,53 @@ public final class Base64DecoderTestCase {
      * Ignores non-BASE64 bytes.
      */
     @Test
-    public void nonBase64Bytes() throws Exception {
+    protected void nonBase64Bytes() throws Exception {
         assertEncoded("Hello World", "S?G!V%sbG 8g\rV\t\n29ybGQ*=");
     }
 
-    @Test(expected = IOException.class)
-    public void truncatedString() throws Exception {
-        final byte[] x = new byte[]{'n'};
-        Base64Decoder.decode(x, new ByteArrayOutputStream());
+    @Test
+    protected void truncatedString() throws Exception {
+        assertThrows(IOException.class, () -> {
+            final byte[] x = new byte[]{'n'};
+            Base64Decoder.decode(x, new ByteArrayOutputStream());
+        });
     }
 
     @Test
-    public void decodeTrailingJunk() throws Exception {
+    protected void decodeTrailingJunk() throws Exception {
         assertEncoded("foobar", "Zm9vYmFy!!!");
     }
 
     // If there are valid trailing Base64 chars, complain
     @Test
-    public void decodeTrailing1() throws Exception {
+    protected void decodeTrailing1() throws Exception {
         assertIOException("truncated", "Zm9vYmFy1");
     }
 
     // If there are valid trailing Base64 chars, complain
     @Test
-    public void decodeTrailing2() throws Exception {
+    protected void decodeTrailing2() throws Exception {
         assertIOException("truncated", "Zm9vYmFy12");
     }
 
     // If there are valid trailing Base64 chars, complain
     @Test
-    public void decodeTrailing3() throws Exception {
+    protected void decodeTrailing3() throws Exception {
         assertIOException("truncated", "Zm9vYmFy123");
     }
 
     @Test
-    public void badPadding() throws Exception {
+    protected void badPadding() throws Exception {
         assertIOException("incorrect padding, 4th byte", "Zg=a");
     }
 
     @Test
-    public void badPaddingLeading1() throws Exception {
+    protected void badPaddingLeading1() throws Exception {
         assertIOException("incorrect padding, first two bytes cannot be padding", "=A==");
     }
 
     @Test
-    public void badPaddingLeading2() throws Exception {
+    protected void badPaddingLeading2() throws Exception {
         assertIOException("incorrect padding, first two bytes cannot be padding", "====");
     }
 
@@ -125,7 +128,7 @@ public final class Base64DecoderTestCase {
     // in the Java 6 method DatatypeConverter.parseBase64Binary(String)
     // currently reported as truncated (the last chunk consists just of '=')
     @Test
-    public void badLength() throws Exception {
+    protected void badLength() throws Exception {
         assertIOException("truncated", "Zm8==");
     }
 
@@ -133,8 +136,8 @@ public final class Base64DecoderTestCase {
     // in the Java 6 method DatatypeConverter.parseBase64Binary(String)
     // The non-ASCII characters should just be ignored
     @Test
-    public void nonASCIIcharacter() throws Exception {
-        assertEncoded("f","Zg=À="); // A-grave
+    protected void nonASCIIcharacter() throws Exception {
+        assertEncoded("f","Zg=ï¿½="); // A-grave
         assertEncoded("f","Zg=\u0100=");
     }
 
@@ -157,7 +160,7 @@ public final class Base64DecoderTestCase {
             fail("Expected IOException");
         } catch (IOException e) {
             String em = e.getMessage();
-            assertTrue("Expected to find " + messageText + " in '" + em + "'",em.contains(messageText));
+            assertTrue(em.contains(messageText), "Expected to find " + messageText + " in '" + em + "'");
         }
     }
 
