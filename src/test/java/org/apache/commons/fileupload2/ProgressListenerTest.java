@@ -16,9 +16,9 @@
  */
 package org.apache.commons.fileupload2;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -29,12 +29,12 @@ import org.apache.commons.fileupload2.FileItemStream;
 import org.apache.commons.fileupload2.FileUploadException;
 import org.apache.commons.fileupload2.ProgressListener;
 import org.apache.commons.fileupload2.servlet.ServletFileUpload;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Tests the {@link ProgressListener}.
  */
-public class ProgressListenerTest {
+class ProgressListenerTest {
 
     private class ProgressListenerImpl implements ProgressListener {
 
@@ -74,7 +74,7 @@ public class ProgressListenerTest {
      * Parse a very long file upload by using a progress listener.
      */
     @Test
-    public void testProgressListener() throws Exception {
+    protected void testProgressListener() throws Exception {
         final int NUM_ITEMS = 512;
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         for (int i = 0;  i < NUM_ITEMS;  i++) {

@@ -16,21 +16,21 @@
  */
 package org.apache.commons.fileupload2;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import java.util.Map;
 
 import org.apache.commons.fileupload2.ParameterParser;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Unit tests for {@link ParameterParser}.
  */
-public class ParameterParserTest {
+class ParameterParserTest {
 
     @Test
-    public void testParsing() {
+    protected void testParsing() {
         String s =
             "test; test1 =  stuff   ; test2 =  \"stuff; stuff\"; test3=\"stuff";
         ParameterParser parser = new ParameterParser();
@@ -67,7 +67,7 @@ public class ParameterParserTest {
     }
 
     @Test
-    public void testContentTypeParsing() {
+    protected void testContentTypeParsing() {
         String s = "text/plain; Charset=UTF-8";
         ParameterParser parser = new ParameterParser();
         parser.setLowerCaseNames(true);
@@ -76,7 +76,7 @@ public class ParameterParserTest {
     }
 
     @Test
-    public void testParsingEscapedChars() {
+    protected void testParsingEscapedChars() {
         String s = "param = \"stuff\\\"; more stuff\"";
         ParameterParser parser = new ParameterParser();
         Map<String, String> params = parser.parse(s, ';');
@@ -92,7 +92,7 @@ public class ParameterParserTest {
 
     // See: https://issues.apache.org/jira/browse/FILEUPLOAD-139
     @Test
-    public void testFileUpload139() {
+    protected void testFileUpload139() {
         ParameterParser parser = new ParameterParser();
         String s = "Content-type: multipart/form-data , boundary=AaB03x";
         Map<String, String> params = parser.parse(s, new char[] { ',', ';' });
@@ -111,7 +111,7 @@ public class ParameterParserTest {
      * Test for <a href="https://issues.apache.org/jira/browse/FILEUPLOAD-199">FILEUPLOAD-199</a>
      */
     @Test
-    public void fileUpload199() {
+    protected void fileUpload199() {
         ParameterParser parser = new ParameterParser();
         String s = "Content-Disposition: form-data; name=\"file\"; filename=\"=?ISO-8859-1?B?SWYgeW91IGNhbiByZWFkIHRoaXMgeW8=?= =?ISO-8859-2?B?dSB1bmRlcnN0YW5kIHRoZSBleGFtcGxlLg==?=\"\r\n";
         Map<String, String> params = parser.parse(s, new char[] { ',', ';' });

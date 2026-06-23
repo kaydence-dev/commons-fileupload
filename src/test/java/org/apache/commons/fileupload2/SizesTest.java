@@ -16,10 +16,10 @@
  */
 package org.apache.commons.fileupload2;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -39,18 +39,18 @@ import org.apache.commons.fileupload2.impl.FileUploadIOException;
 import org.apache.commons.fileupload2.impl.SizeLimitExceededException;
 import org.apache.commons.fileupload2.servlet.ServletFileUpload;
 import org.apache.commons.fileupload2.util.Streams;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Unit test for items with varying sizes.
  */
-public class SizesTest {
+class SizesTest {
 
     /**
      * Runs a test with varying file sizes.
      */
     @Test
-    public void testFileUpload()
+    protected void testFileUpload()
             throws IOException, FileUploadException {
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         int add = 16;
@@ -93,7 +93,7 @@ public class SizesTest {
     /** Checks, whether limiting the file size works.
      */
     @Test
-    public void testFileSizeLimit()
+    protected void testFileSizeLimit()
             throws IOException, FileUploadException {
         final String request =
             "-----1234\r\n" +
@@ -135,7 +135,7 @@ public class SizesTest {
     /** Checks, whether a faked Content-Length header is detected.
      */
     @Test
-    public void testFileSizeLimitWithFakedContentLength()
+    protected void testFileSizeLimitWithFakedContentLength()
             throws IOException, FileUploadException {
         final String request =
             "-----1234\r\n" +
@@ -190,7 +190,7 @@ public class SizesTest {
     /** Checks, whether the maxSize works.
      */
     @Test
-    public void testMaxSizeLimit()
+    protected void testMaxSizeLimit()
             throws IOException, FileUploadException {
         final String request =
             "-----1234\r\n" +
@@ -223,7 +223,7 @@ public class SizesTest {
     }
 
     @Test
-    public void testMaxSizeLimitUnknownContentLength()
+    protected void testMaxSizeLimitUnknownContentLength()
             throws IOException, FileUploadException {
         final String request =
             "-----1234\r\n" +
