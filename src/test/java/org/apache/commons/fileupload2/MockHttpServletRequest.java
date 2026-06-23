@@ -548,7 +548,7 @@ public class MockHttpServletRequest implements HttpServletRequest {
          * Creates a new instance, which returns the given
          * streams data.
          */
-        public MyServletInputStream(InputStream pStream, int readLimit) {
+        MyServletInputStream(InputStream pStream, int readLimit) {
             in = pStream;
             this.readLimit = readLimit;
         }
