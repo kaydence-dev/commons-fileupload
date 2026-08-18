@@ -43,7 +43,7 @@ The <action> type attribute can be add,update,fix,remove.
   </properties>
 
   <body>
-    <release version="2.0" date="TBD" description="2.0 Release">
+    <release version="4.0" date="TBD" description="2.0 Release">
       <action                        dev="jochen" type="update">Changing Maven coordinates, and package name, due to binary incompatible changes.</action>
       <action                        dev="jochen" type="update">Bumping Compiler Level to 1.8.</action>
       <action issue="FILEUPLOAD-293" dev="jochen" type="fix">DiskFileItem.write(File) had been changed to use FileUtils.moveFile internally, preventing an existing file as the target.</action>
@@ -374,7 +374,7 @@ fix as well as a small number of bugfixes." date="2014-02-07">
 
     </release>
 
-    <release version="1.1" date="2005-12-24" description="Portlet support, substantial refactoring and numerous bug fixes">
+    <release version="4.0" date="2005-12-24" description="Portlet support, substantial refactoring and numerous bug fixes">
 
       <action dev="martinc" type="update">
         Updates for FileUpload 1.1-RC1.
